@@ -855,7 +855,7 @@ function App() {
             <article className="price-plan" data-reveal>
               <div className="plan-heading"><span>01 / LANCEMENT</span><h3>Essentiel</h3><p>Idéal pour lancer votre présence digitale.</p></div>
               <div className="plan-price"><strong>{billing === "monthly" ? "30 000" : "21 000"} FCFA</strong><span>/mois</span></div>
-              <a className="button button--outline" href="#contact">Contactez-nous <ArrowIcon diagonal /></a>
+              <button type="button" className="button button--outline" onClick={() => { setContactSent(false); setContactOpen(true); }}>Contactez-nous <ArrowIcon diagonal /></button>
               <ul className="plan-features">
                 {[
                   "Site vitrine ou landing page moderne",
@@ -872,7 +872,7 @@ function App() {
               <div className="plan-highlight" aria-hidden="true" />
               <div className="plan-heading"><span>02 / CROISSANCE</span><h3>Business</h3><p>Pour digitaliser et accélérer vos opérations.</p></div>
               <div className="plan-price"><strong>{billing === "monthly" ? "60 000" : "42 000"} FCFA</strong><span>/mois</span></div>
-              <a className="button button--light" href="#contact">Contactez-nous <ArrowIcon diagonal /></a>
+              <button type="button" className="button button--light" onClick={() => { setContactSent(false); setContactOpen(true); }}>Contactez-nous <ArrowIcon diagonal /></button>
               <ul className="plan-features">
                 {[
                   "Tout ce qui est inclus dans Essentiel",
@@ -888,7 +888,7 @@ function App() {
             <article className="price-plan price-plan--enterprise" data-reveal>
               <div className="plan-heading"><span>03 / ENTREPRISE</span><h3>Sur Mesure</h3><p>Une solution complète pensée pour votre structure.</p></div>
               <div className="enterprise-price">Conçu sur mesure pour votre entreprise</div>
-              <a className="button button--outline" href="#contact">Demander un devis <ArrowIcon diagonal /></a>
+              <button type="button" className="button button--outline" onClick={() => { setContactSent(false); setContactOpen(true); }}>Demander un devis <ArrowIcon diagonal /></button>
               <ul className="plan-features">
                 {[
                   "Application web ou mobile dédiée",
