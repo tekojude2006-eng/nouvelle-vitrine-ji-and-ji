@@ -668,9 +668,6 @@ function App() {
                 >
                   ✕
                 </button>
-                <span style={{ fontSize: "11px", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "#ff7a33", marginBottom: "6px", display: "block" }}>
-                  JI &amp; JI · Lomé, Togo
-                </span>
                 <h3 style={{ margin: "0 0 8px", color: "#fff", fontSize: "1.45rem", fontWeight: 600 }}>
                   Démarrer votre projet
                 </h3>
@@ -958,9 +955,6 @@ function App() {
                 >
                   ✕
                 </button>
-                <span style={{ fontSize: "11px", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "#ff7a33", marginBottom: "6px", display: "block" }}>
-                  JI &amp; JI · Lomé, Togo
-                </span>
                 <h3 style={{ margin: "0 0 8px", color: "#fff", fontSize: "1.45rem", fontWeight: 600 }}>
                   Démarrer votre projet
                 </h3>
