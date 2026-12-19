@@ -926,10 +926,10 @@ function App() {
         <section className="section-wrap integration-section" id="integration" aria-labelledby="integration-title">
           <div className="integration-glow" aria-hidden="true" />
           <div className="integration-copy" data-reveal>
-            <SectionLabel>INTEGRATION</SectionLabel>
-            <h2 id="integration-title">Smart Versatile Agent driven Integration</h2>
-            <p>Connect custom or pre-built connectors to your enterprise and third-party apps.</p>
-            <a className="text-link" href="#contact">Know More <ArrowIcon diagonal /></a>
+            <SectionLabel>INTÉGRATIONS</SectionLabel>
+            <h2 id="integration-title">Connecté à tous vos outils</h2>
+            <p>Reliez vos applications métiers, paiements mobiles, CRM et API dans un seul écosystème fluide.</p>
+            <a className="text-link" href="#pricing">Voir les offres <ArrowIcon diagonal /></a>
           </div>
           <div className="integration-network" data-reveal aria-label="Connect JI & JI to your apps">
             <span className="network-ring network-ring--one" />
@@ -946,9 +946,9 @@ function App() {
         <section className="closing-section" id="contact">
           <div className="closing-glow" aria-hidden="true" />
           <div className="closing-content" data-reveal>
-            <SectionLabel>THE FUTURE IS CONNECTED</SectionLabel>
-            <h2>Step Into JI & JI<br /><span>The Future of Intelligent Agents</span></h2>
-            <p>Everything your team needs, in one simple workspace. Stay focused, stay in sync.</p>
+            <SectionLabel>PASSONS À L'ACTION</SectionLabel>
+            <h2>Construisons votre produit<br /><span>avec JI &amp; JI</span></h2>
+            <p>Sites vitrines, plateformes métiers et applications sur mesure pour accélérer votre croissance.</p>
             <a className="button button--light" href="#pricing">
               Commencer <ArrowIcon diagonal />
             </a>
@@ -958,16 +958,16 @@ function App() {
 
       <footer className="site-footer">
         <div className="footer-top">
-          <a className="brand-link footer-brand" href="#top" aria-label="JI & JI home">
+          <a className="brand-link footer-brand" href="#top" aria-label="JI & JI accueil">
             <img src={`${media}jiji-logo.jpg`} alt="JI & JI" />
           </a>
-          <p>Intelligent agents for the work that moves business forward.</p>
-          <a className="footer-top-link" href="#top">Back to top <ArrowIcon diagonal /></a>
+          <p>Studio de solutions numériques sur mesure — Lomé, Togo.</p>
+          <a className="footer-top-link" href="#top">Retour en haut <ArrowIcon diagonal /></a>
         </div>
         <div className="footer-links">
-          <div><span>Navigation</span><a href="#top">Home</a><a href="#about">About</a><a href="#integration">Integration</a><a href="#contact">Contact</a></div>
-          <div><span>Documentation</span><a href="#features">AI Solutions</a><a href="#products">Products</a><a href="#faq">FAQ</a><a href="#pricing">Pricing</a></div>
-          <div><span>Other Pages</span><a href="#contact">Launching Soon...</a><a href="#contact">Privacy policy</a><a href="#contact">Terms and Conditions</a></div>
+          <div><span>Navigation</span><a href="#top">Accueil</a><a href="#projects">Projets</a><a href="#about">À propos</a><a href="#integration">Intégrations</a></div>
+          <div><span>Solutions</span><a href="#features">Approche</a><a href="#products">Expertises</a><a href="#faq">FAQ</a><a href="#pricing">Tarifs</a></div>
+          <div><span>Informations</span><a href="#contact">Démarrer un projet</a><a href="#contact">Confidentialité</a><a href="#contact">Conditions d'utilisation</a></div>
           <div><span>Social Connect</span><a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram <ArrowIcon diagonal /></a><a href="https://x.com" target="_blank" rel="noreferrer">X / Twitter <ArrowIcon diagonal /></a><a href="https://linkedin.com" target="_blank" rel="noreferrer">LinkedIn <ArrowIcon diagonal /></a><a href="https://reddit.com" target="_blank" rel="noreferrer">Reddit <ArrowIcon diagonal /></a></div>
         </div>
         <div className="footer-bottom">
