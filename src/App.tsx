@@ -675,9 +675,12 @@ function App() {
                   Décrivez-nous votre idée et recevez une réponse rapide de notre équipe.
                 </p>
                 {contactSent ? (
-                  <div style={{ padding: "20px", borderRadius: "14px", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.12)", color: "#fff", textAlign: "center", lineHeight: 1.5 }}>
-                    <strong style={{ display: "block", marginBottom: "4px", color: "#ff9a62" }}>Demande envoyée</strong>
-                    Merci ! Nous vous recontactons très rapidement.
+                  <div style={{ padding: "12px 0 4px", color: "#fff", textAlign: "center", lineHeight: 1.5 }}>
+                    <div style={{ width: "44px", height: "44px", margin: "0 auto 12px", borderRadius: "999px", background: "#fff", color: "#0b0b0b", display: "grid", placeItems: "center" }}>
+                      <CheckIcon />
+                    </div>
+                    <strong style={{ display: "block", marginBottom: "4px", color: "#fff", fontSize: "1.05rem" }}>Demande envoyée</strong>
+                    <span style={{ color: "rgba(255,255,255,0.68)", fontSize: "0.92rem" }}>Merci ! Nous vous recontactons très rapidement.</span>
                   </div>
                 ) : (
                   <form
@@ -962,9 +965,12 @@ function App() {
                   Décrivez-nous votre idée et recevez une réponse rapide de notre équipe.
                 </p>
                 {contactSent ? (
-                  <div style={{ padding: "20px", borderRadius: "14px", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.12)", color: "#fff", textAlign: "center", lineHeight: 1.5 }}>
-                    <strong style={{ display: "block", marginBottom: "4px", color: "#ff9a62" }}>Demande envoyée</strong>
-                    Merci ! Nous vous recontactons très rapidement.
+                  <div style={{ padding: "12px 0 4px", color: "#fff", textAlign: "center", lineHeight: 1.5 }}>
+                    <div style={{ width: "44px", height: "44px", margin: "0 auto 12px", borderRadius: "999px", background: "#fff", color: "#0b0b0b", display: "grid", placeItems: "center" }}>
+                      <CheckIcon />
+                    </div>
+                    <strong style={{ display: "block", marginBottom: "4px", color: "#fff", fontSize: "1.05rem" }}>Demande envoyée</strong>
+                    <span style={{ color: "rgba(255,255,255,0.68)", fontSize: "0.92rem" }}>Merci ! Nous vous recontactons très rapidement.</span>
                   </div>
                 ) : (
                   <form
