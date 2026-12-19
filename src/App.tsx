@@ -287,6 +287,8 @@ function App() {
     shots: string[];
     index: number;
   } | null>(null);
+  const [contactOpen, setContactOpen] = useState(false);
+  const [contactSent, setContactSent] = useState(false);
   const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
   const [testimonialIndex, setTestimonialIndex] = useState(0);
   const [openQuestion, setOpenQuestion] = useState<number | null>(null);
@@ -638,6 +640,71 @@ function App() {
               );
             })}
           </div>
+          {contactOpen && (
+            <div
+              className="project-lightbox"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Démarrer un projet avec JI & JI"
+              onClick={() => setContactOpen(false)}
+            >
+              <div
+                className="project-lightbox-inner"
+                style={{ width: "min(480px, 92vw)", padding: "28px" }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <button
+                  type="button"
+                  className="project-lightbox-close"
+                  onClick={() => setContactOpen(false)}
+                  aria-label="Fermer"
+                >
+                  ✕
+                </button>
+                <h3 style={{ margin: "0 0 6px", color: "#fff", fontSize: "1.35rem" }}>
+                  Démarrer un projet
+                </h3>
+                <p style={{ margin: "0 0 18px", color: "rgba(255,255,255,0.68)", fontSize: "0.92rem" }}>
+                  Parlez-nous de votre besoin et notre équipe au Togo vous répond rapidement.
+                </p>
+                {contactSent ? (
+                  <div style={{ padding: "18px", borderRadius: "12px", background: "rgba(255,122,51,0.12)", border: "1px solid rgba(255,122,51,0.35)", color: "#fff" }}>
+                    Merci ! Votre demande a bien été enregistrée. Nous vous recontactons très vite.
+                  </div>
+                ) : (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      setContactSent(true);
+                    }}
+                    style={{ display: "flex", flexDirection: "column", gap: "12px" }}
+                  >
+                    <input
+                      type="text"
+                      required
+                      placeholder="Votre nom ou entreprise"
+                      style={{ padding: "12px 14px", borderRadius: "10px", border: "1px solid rgba(255,255,255,0.14)", background: "rgba(255,255,255,0.04)", color: "#fff", fontSize: "0.95rem" }}
+                    />
+                    <input
+                      type="text"
+                      required
+                      placeholder="Email ou numéro WhatsApp"
+                      style={{ padding: "12px 14px", borderRadius: "10px", border: "1px solid rgba(255,255,255,0.14)", background: "rgba(255,255,255,0.04)", color: "#fff", fontSize: "0.95rem" }}
+                    />
+                    <textarea
+                      rows={3}
+                      required
+                      placeholder="Décrivez brièvement votre projet..."
+                      style={{ padding: "12px 14px", borderRadius: "10px", border: "1px solid rgba(255,255,255,0.14)", background: "rgba(255,255,255,0.04)", color: "#fff", fontSize: "0.95rem", resize: "vertical" }}
+                    />
+                    <button type="submit" className="button button--light" style={{ marginTop: "4px", justifyContent: "center" }}>
+                      Envoyer la demande <ArrowIcon diagonal />
+                    </button>
+                  </form>
+                )}
+              </div>
+            </div>
+          )}
           {lightbox && (
             <div
               className="project-lightbox"
@@ -852,6 +919,71 @@ function App() {
               );
             })}
           </div>
+          {contactOpen && (
+            <div
+              className="project-lightbox"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Démarrer un projet avec JI & JI"
+              onClick={() => setContactOpen(false)}
+            >
+              <div
+                className="project-lightbox-inner"
+                style={{ width: "min(480px, 92vw)", padding: "28px" }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <button
+                  type="button"
+                  className="project-lightbox-close"
+                  onClick={() => setContactOpen(false)}
+                  aria-label="Fermer"
+                >
+                  ✕
+                </button>
+                <h3 style={{ margin: "0 0 6px", color: "#fff", fontSize: "1.35rem" }}>
+                  Démarrer un projet
+                </h3>
+                <p style={{ margin: "0 0 18px", color: "rgba(255,255,255,0.68)", fontSize: "0.92rem" }}>
+                  Parlez-nous de votre besoin et notre équipe au Togo vous répond rapidement.
+                </p>
+                {contactSent ? (
+                  <div style={{ padding: "18px", borderRadius: "12px", background: "rgba(255,122,51,0.12)", border: "1px solid rgba(255,122,51,0.35)", color: "#fff" }}>
+                    Merci ! Votre demande a bien été enregistrée. Nous vous recontactons très vite.
+                  </div>
+                ) : (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      setContactSent(true);
+                    }}
+                    style={{ display: "flex", flexDirection: "column", gap: "12px" }}
+                  >
+                    <input
+                      type="text"
+                      required
+                      placeholder="Votre nom ou entreprise"
+                      style={{ padding: "12px 14px", borderRadius: "10px", border: "1px solid rgba(255,255,255,0.14)", background: "rgba(255,255,255,0.04)", color: "#fff", fontSize: "0.95rem" }}
+                    />
+                    <input
+                      type="text"
+                      required
+                      placeholder="Email ou numéro WhatsApp"
+                      style={{ padding: "12px 14px", borderRadius: "10px", border: "1px solid rgba(255,255,255,0.14)", background: "rgba(255,255,255,0.04)", color: "#fff", fontSize: "0.95rem" }}
+                    />
+                    <textarea
+                      rows={3}
+                      required
+                      placeholder="Décrivez brièvement votre projet..."
+                      style={{ padding: "12px 14px", borderRadius: "10px", border: "1px solid rgba(255,255,255,0.14)", background: "rgba(255,255,255,0.04)", color: "#fff", fontSize: "0.95rem", resize: "vertical" }}
+                    />
+                    <button type="submit" className="button button--light" style={{ marginTop: "4px", justifyContent: "center" }}>
+                      Envoyer la demande <ArrowIcon diagonal />
+                    </button>
+                  </form>
+                )}
+              </div>
+            </div>
+          )}
           {lightbox && (
             <div
               className="project-lightbox"
@@ -949,7 +1081,16 @@ function App() {
             <SectionLabel>THE FUTURE IS CONNECTED</SectionLabel>
             <h2>Step Into JI & JI<br /><span>The Future of Intelligent Agents</span></h2>
             <p>Everything your team needs, in one simple workspace. Stay focused, stay in sync.</p>
-            <a className="button button--light" href="mailto:hello@JI & JI.ai?subject=Get%20started%20with%20JI & JI">Get Started <ArrowIcon diagonal /></a>
+            <button
+              type="button"
+              className="button button--light"
+              onClick={() => {
+                setContactSent(false);
+                setContactOpen(true);
+              }}
+            >
+              Commencer <ArrowIcon diagonal />
+            </button>
           </div>
         </section>
       </main>
