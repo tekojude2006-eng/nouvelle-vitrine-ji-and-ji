@@ -630,6 +630,15 @@ function App() {
                   "/projects/vitrine-bahia/shot-3.png",
                 ],
               },
+              {
+                id: "workly",
+                chapter: "PROJET 04",
+                title: "Workly — Espace Collaboratif",
+                copy: "Plateforme de gestion de projets et de production collaborative avec suivi d'avancement, chapitres et statistiques d'équipe.",
+                shots: [
+                  "/projects/workly/shot-1.jpg",
+                ],
+              },
             ].map((project) => {
               const activeShot = projectShots[project.id] ?? 0;
               return (
