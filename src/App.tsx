@@ -639,6 +639,17 @@ function App() {
                   "/projects/workly/shot-1.jpg",
                 ],
               },
+              {
+                id: "ascencia-keyce",
+                chapter: "PROJET 05",
+                title: "Ascencia Keyce Togo — Portail Campus",
+                copy: "Portail éditorial et vitrine académique moderne pour le campus de Lomé : actualités, événements, fil d'info et présentation des formations.",
+                shots: [
+                  "/projects/ascencia-keyce/shot-1.jpg",
+                  "/projects/ascencia-keyce/shot-2.jpg",
+                  "/projects/ascencia-keyce/shot-3.jpg",
+                ],
+              },
             ].map((project) => {
               const activeShot = projectShots[project.id] ?? 0;
               return (
