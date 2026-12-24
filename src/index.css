@@ -3189,6 +3189,18 @@ p {
   margin-top: 48px;
 }
 
+.projects-chapters::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 160px;
+  background: linear-gradient(to bottom, transparent 0%, #000000 100%);
+  pointer-events: none;
+  z-index: 20;
+}
+
 .project-chapter-wrapper {
   position: sticky;
   top: 0;
