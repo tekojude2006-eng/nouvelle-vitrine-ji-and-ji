@@ -3174,24 +3174,101 @@ p {
   color: #f5f5f5;
 }
 
-/* --- Projects Diagonal Showcase --- */
+/* --- Projects Chapters (Sticky Scroll Showcase) --- */
 .projects-section {
   position: relative;
 }
 
-.projects-diagonal-stage {
+.projects-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  margin-top: 48px;
+}
+
+.project-chapter {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.45fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.project-chapter-copy {
+  position: sticky;
+  top: 120px;
+  padding-top: 12px;
+}
+
+.project-chapter-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.56);
+  margin-bottom: 14px;
+}
+
+.project-chapter-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #ff7a33;
+  box-shadow: 0 0 10px rgba(255, 122, 51, 0.65);
+}
+
+.project-chapter-copy h3 {
+  margin: 0 0 14px;
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.project-chapter-copy p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.project-chapter-media {
   position: relative;
-  width: 100%;
-  margin: 40px 0 0;
-  height: 580px;
-  border-radius: 22px;
+  border-radius: 18px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   background: #0d0d0d;
-  box-shadow:
-    0 32px 90px rgba(0, 0, 0, 0.85),
-    0 0 90px rgba(255, 122, 51, 0.1),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+  cursor: zoom-in;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.project-chapter-media:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 122, 51, 0.45);
+  box-shadow: 0 34px 80px rgba(0, 0, 0, 0.78);
+}
+
+.project-chapter-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 860px) {
+  .project-chapter {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .project-chapter-copy {
+    position: static;
+    padding-top: 0;
+  }
 }
 
 .diagonal-slice {

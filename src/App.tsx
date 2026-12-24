@@ -569,22 +569,22 @@ function App() {
             title="Réalisations & Vitrine"
             copy="Découvrez nos solutions numériques conçues sur mesure : gestion de campus, plateforme immobilière et vitrine de marque."
           />
-          <div className="projects-diagonal-stage" data-reveal>
+          <div className="projects-chapters">
             {[
               {
                 id: "soukoul",
-                tag: "EdTech & Pilotage",
-                title: "Soukoul",
-                copy: "Plateforme de gestion universitaire : effectifs, absences et planning.",
+                chapter: "PROJET 01",
+                title: "Soukoul — Gestion de Campus",
+                copy: "Cartographie synoptique des effectifs, des absences et de la vie universitaire, pilotable en un coup d'œil par promotion et par période.",
                 shots: [
                   "/projects/soukoul/shot-1.jpg",
                 ],
               },
               {
                 id: "mkt-invest",
-                tag: "Fintech & Analytics",
-                title: "MKT Invest",
-                copy: "Plateforme d'investissement et suivi en temps réel.",
+                chapter: "PROJET 02",
+                title: "MKT Invest — Portail Immobilier",
+                copy: "Plateforme immobilière et d'investissement avec recherche avancée, fiches de biens détaillées et suivi de portefeuille en temps réel.",
                 shots: [
                   "/projects/mkt-invest/shot-1.png",
                   "/projects/mkt-invest/shot-2.png",
@@ -593,49 +593,56 @@ function App() {
               },
               {
                 id: "vitrine-bahia",
-                tag: "E-Commerce & Marque",
-                title: "Vitrine Bahia",
-                copy: "Site vitrine immersif et catalogue produits.",
+                chapter: "PROJET 03",
+                title: "Vitrine Bahia — Maison de Luxe",
+                copy: "Site vitrine immersif mettant en valeur les collections, l'identité visuelle et une expérience d'achat fluide sur mobile et desktop.",
                 shots: [
                   "/projects/vitrine-bahia/shot-1.png",
                   "/projects/vitrine-bahia/shot-2.png",
                   "/projects/vitrine-bahia/shot-3.png",
                 ],
               },
-            ].map((project, index) => {
+            ].map((project) => {
               const activeShot = projectShots[project.id] ?? 0;
               return (
-                <article
-                  key={project.id}
-                  className={`diagonal-slice diagonal-slice--${index + 1}`}
-                  onClick={() =>
-                    setLightbox({
-                      title: project.title,
-                      shots: project.shots,
-                      index: activeShot,
-                    })
-                  }
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
+                <article key={project.id} className="project-chapter" data-reveal>
+                  <div className="project-chapter-copy">
+                    <span className="project-chapter-label">
+                      <span className="project-chapter-dot" aria-hidden="true" />
+                      {project.chapter}
+                    </span>
+                    <h3>{project.title}</h3>
+                    <p>{project.copy}</p>
+                  </div>
+                  <div
+                    className="project-chapter-media"
+                    onClick={() =>
                       setLightbox({
                         title: project.title,
                         shots: project.shots,
                         index: activeShot,
-                      });
+                      })
                     }
-                  }}
-                  aria-label={`Agrandir ${project.title}`}
-                >
-                  <img
-                    className="diagonal-slice-bg"
-                    src={project.shots[activeShot]}
-                    alt={`${project.title} - aperçu ${activeShot + 1}`}
-                    loading="lazy"
-                  />
-                  <div className="diagonal-slice-scrim" aria-hidden="true" />
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setLightbox({
+                          title: project.title,
+                          shots: project.shots,
+                          index: activeShot,
+                        });
+                      }
+                    }}
+                    aria-label={`Agrandir ${project.title}`}
+                  >
+                    <img
+                      src={project.shots[activeShot]}
+                      alt={`${project.title} - aperçu ${activeShot + 1}`}
+                      loading="lazy"
+                    />
+                  </div>
                 </article>
               );
             })}
