@@ -637,7 +637,6 @@ function App() {
                   <article className="project-chapter" data-stack-card>
                     <div className="project-chapter-copy">
                       <span className="project-chapter-label">
-                        <span className="project-chapter-dot" aria-hidden="true" />
                         {project.chapter}
                       </span>
                       <h3>{project.title}</h3>
