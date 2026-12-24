@@ -290,6 +290,34 @@ function App() {
   const [contactOpen, setContactOpen] = useState(false);
   const [contactSent, setContactSent] = useState(false);
   const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
+
+  useEffect(() => {
+    const wrappers = Array.from(document.querySelectorAll<HTMLElement>("[data-stack-wrapper]"));
+    if (!wrappers.length) return;
+
+    const onScroll = () => {
+      const vh = window.innerHeight || 1;
+      wrappers.forEach((wrapper, idx) => {
+        const card = wrapper.querySelector<HTMLElement>("[data-stack-card]");
+        if (!card) return;
+        if (idx === wrappers.length - 1) {
+          card.style.transform = "scale(1)";
+          card.style.opacity = "1";
+          return;
+        }
+        const rect = wrapper.getBoundingClientRect();
+        const progress = Math.min(1, Math.max(0, -rect.top / vh));
+        const scale = 1 - progress * 0.06;
+        const opacity = 1 - progress * 0.6;
+        card.style.transform = `scale(${scale.toFixed(4)})`;
+        card.style.opacity = `${opacity.toFixed(4)}`;
+      });
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const [testimonialIndex, setTestimonialIndex] = useState(0);
   const [openQuestion, setOpenQuestion] = useState<number | null>(null);
 
@@ -605,45 +633,47 @@ function App() {
             ].map((project) => {
               const activeShot = projectShots[project.id] ?? 0;
               return (
-                <article key={project.id} className="project-chapter" data-reveal>
-                  <div className="project-chapter-copy">
-                    <span className="project-chapter-label">
-                      <span className="project-chapter-dot" aria-hidden="true" />
-                      {project.chapter}
-                    </span>
-                    <h3>{project.title}</h3>
-                    <p>{project.copy}</p>
-                  </div>
-                  <div
-                    className="project-chapter-media"
-                    onClick={() =>
-                      setLightbox({
-                        title: project.title,
-                        shots: project.shots,
-                        index: activeShot,
-                      })
-                    }
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
+                <div key={project.id} className="project-chapter-wrapper" data-stack-wrapper>
+                  <article className="project-chapter" data-stack-card>
+                    <div className="project-chapter-copy">
+                      <span className="project-chapter-label">
+                        <span className="project-chapter-dot" aria-hidden="true" />
+                        {project.chapter}
+                      </span>
+                      <h3>{project.title}</h3>
+                      <p>{project.copy}</p>
+                    </div>
+                    <div
+                      className="project-chapter-media"
+                      onClick={() =>
                         setLightbox({
                           title: project.title,
                           shots: project.shots,
                           index: activeShot,
-                        });
+                        })
                       }
-                    }}
-                    aria-label={`Agrandir ${project.title}`}
-                  >
-                    <img
-                      src={project.shots[activeShot]}
-                      alt={`${project.title} - aperçu ${activeShot + 1}`}
-                      loading="lazy"
-                    />
-                  </div>
-                </article>
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          setLightbox({
+                            title: project.title,
+                            shots: project.shots,
+                            index: activeShot,
+                          });
+                        }
+                      }}
+                      aria-label={`Agrandir ${project.title}`}
+                    >
+                      <img
+                        src={project.shots[activeShot]}
+                        alt={`${project.title} - aperçu ${activeShot + 1}`}
+                        loading="lazy"
+                      />
+                    </div>
+                  </article>
+                </div>
               );
             })}
           </div>

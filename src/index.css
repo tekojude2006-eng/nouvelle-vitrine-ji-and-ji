@@ -3180,17 +3180,34 @@ p {
 }
 
 .projects-chapters {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 56px;
   margin-top: 48px;
 }
 
+.project-chapter-wrapper {
+  position: sticky;
+  top: 84px;
+  min-height: 82vh;
+  display: flex;
+  align-items: center;
+  padding: 20px 0;
+}
+
 .project-chapter {
+  width: 100%;
   display: grid;
   grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.45fr);
   gap: 40px;
-  align-items: start;
+  align-items: center;
+  padding: 36px;
+  border-radius: 24px;
+  background: #0d0d10;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+  transform-origin: center top;
+  will-change: transform, opacity;
 }
 
 .project-chapter-copy {
