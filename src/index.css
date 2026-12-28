@@ -5635,3 +5635,140 @@ p {
     padding-right: 0;
   }
 }
+
+
+/* =====================================================================
+   PERFORMANCE, 60/120FPS FLUIDITY & FULL RESPONSIVE POLISH
+   ===================================================================== */
+html,
+body {
+  overscroll-behavior-y: none;
+}
+
+a,
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Pure GPU compositor reveals (no expensive blur repaints on scroll) */
+[data-reveal] {
+  opacity: 0;
+  filter: none;
+  transform: translate3d(0, 22px, 0);
+  translate: none;
+  transition: opacity 620ms var(--ease-out), transform 620ms var(--ease-out);
+  will-change: opacity, transform;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+@keyframes product-media-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(1.025);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.marquee-track {
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+}
+
+.project-chapter,
+.step-stack-card {
+  backface-visibility: hidden;
+}
+
+/* Responsive polish for narrow laptops & tablets */
+@media (max-width: 1120px) {
+  .nav-shell {
+    gap: 12px;
+  }
+
+  .desktop-nav a {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .security-section {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding-top: 84px;
+    padding-bottom: 84px;
+    gap: 40px;
+  }
+
+  .security-visual--oblique {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: auto;
+    padding: 12px 0;
+  }
+
+  .security-oblique-card {
+    min-height: 260px;
+  }
+}
+
+@media (max-width: 960px) {
+  .product-showcase {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 24px 20px;
+    gap: 24px;
+  }
+
+  .pricing-grid {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .price-plan {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .marquee-zone {
+    height: 150px;
+  }
+
+  .marquee-band {
+    height: 46px;
+  }
+
+  .marquee-item {
+    font-size: 15px;
+    gap: 16px;
+    padding-right: 16px;
+  }
+
+  .approche-title {
+    font-size: clamp(38px, 11vw, 52px);
+  }
+
+  .section-heading h2,
+  .security-copy h2,
+  .faq-intro h2,
+  .closing-content h2 {
+    font-size: clamp(36px, 10vw, 48px);
+  }
+
+  .step-stack-num {
+    font-size: 76px;
+  }
+
+  .step-stack-body h3 {
+    font-size: 28px;
+  }
+}

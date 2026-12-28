@@ -395,20 +395,29 @@ function App() {
     let ticking = false;
     const updateCards = () => {
       const vh = window.innerHeight || 1;
+      const isCompact = window.innerWidth <= 860;
       wrappers.forEach((wrapper) => {
         const card = wrapper.querySelector<HTMLElement>("[data-stack-card]");
         if (!card) return;
-        if (wrapper.parentElement?.lastElementChild === wrapper || window.innerWidth <= 860) {
-          card.style.transform = "scale(1)";
-          card.style.opacity = "1";
+        if (wrapper.parentElement?.lastElementChild === wrapper || isCompact) {
+          if (card.dataset.stackState !== "flat") {
+            card.style.transform = "translate3d(0, 0, 0) scale(1)";
+            card.style.opacity = "1";
+            card.dataset.stackState = "flat";
+          }
           return;
         }
         const rect = wrapper.getBoundingClientRect();
+        if (rect.top > vh + 80 || rect.bottom < -80) return;
         const progress = Math.min(1, Math.max(0, (68 - rect.top) / vh));
-        const scale = 1 - progress * 0.055;
-        const opacity = 1 - progress * 0.55;
-        card.style.transform = `scale(${scale.toFixed(4)})`;
-        card.style.opacity = `${opacity.toFixed(4)}`;
+        const scale = (1 - progress * 0.055).toFixed(4);
+        const opacity = (1 - progress * 0.55).toFixed(4);
+        const state = `${scale}:${opacity}`;
+        if (card.dataset.stackState !== state) {
+          card.style.transform = `translate3d(0, 0, 0) scale(${scale})`;
+          card.style.opacity = opacity;
+          card.dataset.stackState = state;
+        }
       });
       ticking = false;
     };
