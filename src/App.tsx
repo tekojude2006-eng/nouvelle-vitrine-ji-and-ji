@@ -241,15 +241,6 @@ function ArrowIcon({ diagonal = false }: { diagonal?: boolean }) {
   );
 }
 
-function SparkIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-      <path d="m12 2 1.9 7.1L21 12l-7.1 1.9L12 21l-1.9-7.1L3 12l7.1-2.9L12 2Z" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round" />
-      <path d="m19 2 .8 2.2L22 5l-2.2.8L19 8l-.8-2.2L16 5l2.2-.8L19 2Z" fill="currentColor" />
-    </svg>
-  );
-}
-
 function CheckIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
@@ -608,18 +599,31 @@ function App() {
           </div>
         </div>
 
-        <section className="highlight-section section-wrap" id="about" aria-label="À propos de JI & JI">
+        <section className="highlight-section section-wrap" id="about" aria-labelledby="about-title">
           <div className="highlight-copy" data-reveal>
+            <h2 id="about-title" className="about-heading">
+              Qui est <em>JI &amp; JI</em> ?
+            </h2>
             <p>
               Nous aidons les entreprises à <span>réinventer leur croissance</span> grâce à nos solutions numériques sur mesure, plateformes web et interfaces modernes. Gagnez en agilité, en impact et en performance.
             </p>
           </div>
           <div className="highlight-visual" data-reveal>
-            <div className="orbit orbit--one" aria-hidden="true" />
-            <div className="orbit orbit--two" aria-hidden="true" />
-            <img src={`${media}cosmic-orbit.webp`} alt="Univers numérique JI & JI" loading="lazy" />
-            <span className="orbit-spark orbit-spark--one"><SparkIcon /></span>
-            <span className="orbit-spark orbit-spark--two"><SparkIcon /></span>
+            <div className="about-seal" aria-label="Sceau architectural JI & JI">
+              <svg className="about-seal-ring" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+                <defs>
+                  <path id="jijiSealPath" d="M 120, 120 m -92, 0 a 92,92 0 1,1 184,0 a 92,92 0 1,1 -184,0" />
+                </defs>
+                <circle cx="120" cy="120" r="112" stroke="rgba(255,255,255,0.14)" strokeWidth="1" />
+                <circle cx="120" cy="120" r="72" stroke="rgba(201,163,104,0.38)" strokeWidth="1" strokeDasharray="3 6" />
+                <text fill="rgba(238,234,226,0.78)" fontSize="10.5" letterSpacing="4.6">
+                  <textPath href="#jijiSealPath">JI &amp; JI · INGÉNIERIE · LOMÉ · SUR MESURE ·</textPath>
+                </text>
+              </svg>
+              <div className="about-seal-core">
+                <img src={`${media}jiji-logo.jpg`} alt="JI & JI" />
+              </div>
+            </div>
           </div>
         </section>
 
