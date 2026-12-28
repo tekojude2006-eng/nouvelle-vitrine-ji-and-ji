@@ -589,10 +589,6 @@ function App() {
               </a>
             </div>
           </div>
-          <a className="hero-scroll hero-enter" href="#about" style={{ animationDelay: "480ms" }} aria-label="Défiler vers la suite">
-            <span>Défiler</span>
-            <i aria-hidden="true" />
-          </a>
         </section>
 
         <div className="marquee-zone" aria-label="Nos savoir-faire">
