@@ -41,7 +41,7 @@ const questions = [
       "Nous développons des plateformes SaaS, des applications de gestion (Soukoul, Workly), des portails immobiliers ou fintech (MKT Invest), des portails institutionnels (Ascencia Keyce Togo) et des vitrines de marque (Vitrine Bahia).",
   },
   {
-    question: "Comment se déroule un projet avec votre studio ?",
+    question: "Comment se déroule un projet avec votre startup ?",
     answer:
       "Nous avançons par itérations courtes : cadrage rapide de vos besoins, maquettage UI/UX, développement agile avec démonstrations régulières et mise en ligne accompagnée.",
   },
@@ -84,7 +84,7 @@ const productTabs = [
       "Déploiement rapide et suivi continu",
     ],
     image: "/projects/workly/shot-1.jpg",
-    alt: "Workly — Plateforme collaborative sur mesure conçue par JI & JI",
+    alt: "Workly - Plateforme collaborative sur mesure conçue par JI & JI",
   },
   {
     label: "Fintech & Immo",
@@ -97,7 +97,7 @@ const productTabs = [
       "Gestion multi-utilisateurs et accès sécurisés",
     ],
     image: "/projects/mkt-invest/shot-1.png",
-    alt: "MKT Invest — Portail immobilier et d'investissement conçu par JI & JI",
+    alt: "MKT Invest - Portail immobilier et d'investissement conçu par JI & JI",
   },
   {
     label: "E-Commerce",
@@ -110,7 +110,7 @@ const productTabs = [
       "Catalogue dynamique, paiements et SEO soigné",
     ],
     image: "/projects/vitrine-bahia/shot-1.png",
-    alt: "Vitrine Bahia — Site vitrine et e-commerce conçu par JI & JI",
+    alt: "Vitrine Bahia - Site vitrine et e-commerce conçu par JI & JI",
   },
 ];
 
@@ -160,14 +160,14 @@ const projectsList = [
   {
     id: "soukoul",
     chapter: "PROJET 01",
-    title: "Soukoul — Gestion de Campus",
+    title: "Soukoul - Gestion de Campus",
     copy: "Cartographie synoptique des effectifs, des absences et de la vie universitaire, pilotable en un coup d'œil par promotion et par période.",
     shots: ["/projects/soukoul/shot-1.jpg"],
   },
   {
     id: "mkt-invest",
     chapter: "PROJET 02",
-    title: "MKT Invest — Portail Immobilier",
+    title: "MKT Invest - Portail Immobilier",
     copy: "Plateforme immobilière et d'investissement avec recherche avancée, fiches de biens détaillées et suivi de portefeuille en temps réel.",
     shots: [
       "/projects/mkt-invest/shot-1.png",
@@ -178,7 +178,7 @@ const projectsList = [
   {
     id: "vitrine-bahia",
     chapter: "PROJET 03",
-    title: "Vitrine Bahia — Maison de Luxe",
+    title: "Vitrine Bahia - Maison de Luxe",
     copy: "Site vitrine immersif mettant en valeur les collections, l'identité visuelle et une expérience d'achat fluide sur mobile et desktop.",
     shots: [
       "/projects/vitrine-bahia/shot-1.png",
@@ -189,14 +189,14 @@ const projectsList = [
   {
     id: "workly",
     chapter: "PROJET 04",
-    title: "Workly — Espace Collaboratif",
+    title: "Workly - Espace Collaboratif",
     copy: "Plateforme de gestion de projets et de production collaborative avec suivi d'avancement, chapitres et statistiques d'équipe.",
     shots: ["/projects/workly/shot-1.jpg"],
   },
   {
     id: "ascencia-keyce",
     chapter: "PROJET 05",
-    title: "Ascencia Keyce Togo — Portail Campus",
+    title: "Ascencia Keyce Togo - Portail Campus",
     copy: "Portail éditorial et vitrine académique moderne pour le campus de Lomé : actualités, événements, fil d'info et présentation des formations.",
     shots: [
       "/projects/ascencia-keyce/shot-1.jpg",
@@ -218,14 +218,14 @@ const securityCards = [
     foot: "Multi-rôles",
   },
   {
-    title: "Sauvegardes auto",
-    copy: "Backups quotidiens chiffrés et plan de reprise rapide en cas d'incident.",
-    foot: "Quotidien",
-  },
-  {
     title: "Monitoring continu",
     copy: "Surveillance 24/7, alertes proactives et hébergement haute disponibilité.",
     foot: "99,9 % SLA",
+  },
+  {
+    title: "Sauvegardes auto",
+    copy: "Backups quotidiens chiffrés et plan de reprise rapide en cas d'incident.",
+    foot: "Quotidien",
   },
 ];
 
@@ -283,7 +283,7 @@ function SectionHeading({
   );
 }
 
-function SiteHeader({ onOpenContact }: { onOpenContact: () => void }) {
+function SiteHeader({ onOpenContact, hideBrand = false }: { onOpenContact: () => void; hideBrand?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -305,10 +305,10 @@ function SiteHeader({ onOpenContact }: { onOpenContact: () => void }) {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className={`site-header${scrolled ? " site-header--scrolled" : ""}`}>
+    <header className={`site-header${scrolled ? " site-header--scrolled" : ""}${hideBrand ? " is-brand-hidden" : ""}`}>
       <div className="nav-shell">
         <a className="brand-link" href="#top" aria-label="JI & JI accueil" onClick={closeMenu}>
-          <img src={`${media}jiji-logo.jpg`} alt="JI & JI" />
+          <img src={`${media}jiji-logo-white.png`} alt="JI & JI" />
         </a>
         <nav className="desktop-nav" aria-label="Navigation principale">
           {navigation.map((item) => (
@@ -378,6 +378,56 @@ function App() {
   const [contactNeed, setContactNeed] = useState("");
   const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
   const [openQuestion, setOpenQuestion] = useState<number | null>(null);
+  const [duplicateLogoVisible, setDuplicateLogoVisible] = useState(false);
+
+  useEffect(() => {
+    const aboutSeal = document.querySelector<HTMLElement>(".about-seal");
+    const footerBrand = document.querySelector<HTMLElement>(".footer-brand");
+    if ((!aboutSeal && !footerBrand) || !("IntersectionObserver" in window)) return;
+    let aboutVisible = false;
+    let footerVisible = false;
+    const sync = () => setDuplicateLogoVisible(aboutVisible || footerVisible);
+
+    const aboutObserver = new IntersectionObserver(
+      ([entry]) => {
+        aboutVisible = entry.isIntersecting;
+        sync();
+      },
+      { threshold: 0.9, rootMargin: "0px 0px -22% 0px" },
+    );
+    const footerObserver = new IntersectionObserver(
+      ([entry]) => {
+        footerVisible = entry.isIntersecting;
+        sync();
+      },
+      { threshold: 0.9 },
+    );
+    if (aboutSeal) aboutObserver.observe(aboutSeal);
+    if (footerBrand) footerObserver.observe(footerBrand);
+    return () => {
+      aboutObserver.disconnect();
+      footerObserver.disconnect();
+    };
+  }, []);
+  const [inlineWhatsAppVisible, setInlineWhatsAppVisible] = useState(false);
+
+  useEffect(() => {
+    const targets = Array.from(document.querySelectorAll<HTMLElement>("[data-whatsapp-inline]"));
+    if (!targets.length || !("IntersectionObserver" in window)) return;
+    const visibleSet = new Set<Element>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) visibleSet.add(entry.target);
+          else visibleSet.delete(entry.target);
+        });
+        setInlineWhatsAppVisible(visibleSet.size > 0);
+      },
+      { threshold: 0.05 },
+    );
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const wrappers = Array.from(document.querySelectorAll<HTMLElement>("[data-stack-wrapper]"));
@@ -386,11 +436,11 @@ function App() {
     let ticking = false;
     const updateCards = () => {
       const vh = window.innerHeight || 1;
-      const isCompact = window.innerWidth <= 860;
+      const stickyTop = window.innerWidth <= 860 ? 62 : 68;
       wrappers.forEach((wrapper) => {
         const card = wrapper.querySelector<HTMLElement>("[data-stack-card]");
         if (!card) return;
-        if (wrapper.parentElement?.lastElementChild === wrapper || isCompact) {
+        if (wrapper.parentElement?.lastElementChild === wrapper) {
           if (card.dataset.stackState !== "flat") {
             card.style.transform = "translate3d(0, 0, 0) scale(1)";
             card.style.opacity = "1";
@@ -400,9 +450,9 @@ function App() {
         }
         const rect = wrapper.getBoundingClientRect();
         if (rect.top > vh + 80 || rect.bottom < -80) return;
-        const progress = Math.min(1, Math.max(0, (68 - rect.top) / vh));
-        const scale = (1 - progress * 0.055).toFixed(4);
-        const opacity = (1 - progress * 0.55).toFixed(4);
+        const progress = Math.min(1, Math.max(0, (stickyTop - rect.top) / vh));
+        const scale = (1 - progress * 0.055).toFixed(3);
+        const opacity = (1 - progress * 0.52).toFixed(2);
         const state = `${scale}:${opacity}`;
         if (card.dataset.stackState !== state) {
           card.style.transform = `translate3d(0, 0, 0) scale(${scale})`;
@@ -519,7 +569,7 @@ function App() {
 
   const formattedInquiry = [
     "Bonjour JI & JI,",
-    "Je souhaite démarrer un projet avec votre studio.",
+    "Je souhaite démarrer un projet avec votre startup.",
     contactName.trim() ? `• Nom / Entreprise : ${contactName.trim()}` : "",
     contactInfo.trim() ? `• Contact : ${contactInfo.trim()}` : "",
     `• Type de projet : ${contactType}`,
@@ -535,7 +585,7 @@ function App() {
   };
 
   const handleEmailFallback = () => {
-    const subject = `Nouveau projet (${contactType}) — ${contactName.trim() || "Demande JI & JI"}`;
+    const subject = `Nouveau projet (${contactType}) - ${contactName.trim() || "Demande JI & JI"}`;
     window.location.href = buildMailtoUrl(subject, formattedInquiry);
     setContactSent(true);
   };
@@ -543,27 +593,21 @@ function App() {
   return (
     <div className={`site-shell${loaderDone ? "" : " is-loading"}`} id="top">
       <div className={`preloader${loaderDone ? " is-done" : ""}`} aria-hidden={loaderDone} role="status">
-        <div className="preloader-top">
-          <img src={`${media}jiji-logo.jpg`} alt="JI & JI" />
-          <span>Studio de développement — Lomé</span>
+        <div className="preloader-center">
+          <div className="preloader-logo-wrap">
+            <img src={`${media}jiji-logo-white.png`} alt="JI & JI" />
+          </div>
         </div>
         <div className="preloader-bottom">
-          <span className="preloader-count">{String(loadProgress).padStart(3, "0")}<small>%</small></span>
-          <span className="preloader-label">Chargement</span>
+          <span className="preloader-count">{loadProgress}<small>%</small></span>
         </div>
-        <div className="preloader-bar"><span style={{ transform: `scaleX(${loadProgress / 100})` }} /></div>
       </div>
-      <SiteHeader onOpenContact={() => openContactModal()} />
+      <SiteHeader onOpenContact={() => openContactModal()} hideBrand={duplicateLogoVisible} />
       <main>
         <section className="hero-section" aria-labelledby="hero-title">
           <div className="hero-atmosphere" aria-hidden="true" />
           <div className="hero-copy">
-            <div className="hero-eyebrow hero-enter" style={{ animationDelay: "60ms" }}>
-              <span aria-hidden="true" />
-              Studio de développement web &amp; mobile — Lomé, Togo
-              <span aria-hidden="true" />
-            </div>
-            <h1 id="hero-title" className="hero-enter" style={{ animationDelay: "150ms" }}>
+            <h1 id="hero-title" className="hero-enter" style={{ animationDelay: "120ms" }}>
               <span>Des solutions digitales</span>
               <span>innovantes</span>
               <span>pour votre <em>entreprise</em></span>
@@ -599,8 +643,8 @@ function App() {
           </div>
         </div>
 
-        <section className="highlight-section section-wrap" id="about" aria-labelledby="about-title">
-          <div className="highlight-copy" data-reveal>
+        <section className="highlight-section section-wrap" id="about" aria-labelledby="about-title" data-reveal>
+          <div className="highlight-copy">
             <h2 id="about-title" className="about-heading">
               Qui est <em>JI &amp; JI</em> ?
             </h2>
@@ -608,20 +652,10 @@ function App() {
               Nous aidons les entreprises à <span>réinventer leur croissance</span> grâce à nos solutions numériques sur mesure, plateformes web et interfaces modernes. Gagnez en agilité, en impact et en performance.
             </p>
           </div>
-          <div className="highlight-visual" data-reveal>
-            <div className="about-seal" aria-label="Sceau architectural JI & JI">
-              <svg className="about-seal-ring" viewBox="0 0 240 240" fill="none" aria-hidden="true">
-                <defs>
-                  <path id="jijiSealPath" d="M 120, 120 m -92, 0 a 92,92 0 1,1 184,0 a 92,92 0 1,1 -184,0" />
-                </defs>
-                <circle cx="120" cy="120" r="112" stroke="rgba(255,255,255,0.14)" strokeWidth="1" />
-                <circle cx="120" cy="120" r="72" stroke="rgba(201,163,104,0.38)" strokeWidth="1" strokeDasharray="3 6" />
-                <text fill="rgba(238,234,226,0.78)" fontSize="10.5" letterSpacing="4.6">
-                  <textPath href="#jijiSealPath">JI &amp; JI · INGÉNIERIE · LOMÉ · SUR MESURE ·</textPath>
-                </text>
-              </svg>
+          <div className="highlight-visual">
+            <div className="about-seal" aria-label="Sceau JI & JI">
               <div className="about-seal-core">
-                <img src={`${media}jiji-logo.jpg`} alt="JI & JI" />
+                <img src={`${media}jiji-logo-white.png`} alt="JI & JI" />
               </div>
             </div>
           </div>
@@ -636,9 +670,6 @@ function App() {
                 <em>JI &amp; JI</em><span className="approche-dot">.</span>
               </h2>
             </div>
-            <p className="approche-lead">
-              Plus rapides, plus agiles et plus créatifs qu'une agence traditionnelle — sans jamais rien céder sur l'exigence. Quatre engagements, tenus sur chaque projet.
-            </p>
           </div>
           <div className="approche-list" data-reveal>
             {[
@@ -652,7 +683,7 @@ function App() {
                 num: "02",
                 tag: "SUR MESURE",
                 title: "Maîtrise technique",
-                copy: "Des architectures solides et des interfaces pensées pour épouser votre métier — jamais l'inverse. Aucun thème, aucun modèle : du code écrit pour vous.",
+                copy: "Des architectures solides et des interfaces pensées pour épouser votre métier - jamais l'inverse. Aucun thème, aucun modèle : du code écrit pour vous.",
               },
               {
                 num: "03",
@@ -664,7 +695,7 @@ function App() {
                 num: "04",
                 tag: "AGILITÉ",
                 title: "Flexibilité",
-                copy: "Une approche ouverte qui s'intègre naturellement à votre écosystème existant, et une équipe à taille humaine qui répond vite — et bien.",
+                copy: "Une approche ouverte qui s'intègre naturellement à votre écosystème existant, et une équipe à taille humaine qui répond vite - et bien.",
               },
             ].map((item) => (
               <article
@@ -797,7 +828,7 @@ function App() {
           <div className="product-showcase" data-reveal>
             <div className="product-copy product-copy--animate" key={`copy-${activeProduct}`} aria-live="polite">
               <span className="feature-index">
-                JI &amp; JI / {String(activeProduct + 1).padStart(2, "0")} — {currentProduct.projectTag}
+                JI &amp; JI / {String(activeProduct + 1).padStart(2, "0")} - {currentProduct.projectTag}
               </span>
               <h3>{currentProduct.title}</h3>
               <p>{currentProduct.copy}</p>
@@ -866,17 +897,12 @@ function App() {
             <SectionLabel>FIABILITÉ &amp; SÉCURITÉ</SectionLabel>
             <h2 id="security-title">Sécurité Multi-Niveaux</h2>
             <p>Protégez vos données et celles de vos utilisateurs grâce à des bonnes pratiques modernes : chiffrement, contrôle d'accès et hébergement fiable.</p>
-            <ul className="security-list">
-              {["Protection des Données", "Surveillance en Temps Réel", "Conformité & Sauvegardes"].map((item, index) => (
-                <li key={item}><span className={`security-check security-check--${index + 1}`}><CheckIcon /></span>{item}</li>
-              ))}
-            </ul>
           </div>
           <div className="security-visual security-visual--oblique" data-reveal>
             <div className="security-aura" />
             {securityCards.map((card, index) => (
               <article
-                className={`security-oblique-card ${index % 2 === 0 ? "is-up" : "is-down"}`}
+                className={`security-oblique-card ${index === 1 || index === 2 ? "is-down" : "is-up"}`}
                 key={card.title}
               >
                 <div className="security-oblique-body">
@@ -956,7 +982,7 @@ function App() {
           <div className="faq-intro" data-reveal>
             <SectionLabel>FAQ</SectionLabel>
             <h2 id="faq-title">Questions fréquentes</h2>
-            <p>Tout savoir sur notre studio, nos délais et nos solutions numériques.</p>
+            <p>Tout savoir sur notre startup, nos délais et nos solutions numériques.</p>
             <button type="button" className="text-link text-link--button" onClick={() => openContactModal()}>
               Poser une question <ArrowIcon diagonal />
             </button>
@@ -996,12 +1022,13 @@ function App() {
               </button>
               <a
                 className="button button--outline"
+                data-whatsapp-inline
                 href={buildWhatsAppUrl("Bonjour JI & JI, je souhaite échanger à propos d'un projet digital.")}
                 target="_blank"
                 rel="noreferrer"
               >
                 <span className="wa-inline-icon"><WhatsAppSvg /></span>
-                WhatsApp direct
+                WhatsApp
               </a>
             </div>
           </div>
@@ -1012,14 +1039,11 @@ function App() {
         <div className="footer-main">
           <div className="footer-brand-col">
             <a className="brand-link footer-brand" href="#top" aria-label="JI & JI accueil">
-              <img src={`${media}jiji-logo.jpg`} alt="JI & JI" />
+              <img src={`${media}jiji-logo-white.png`} alt="JI & JI" />
             </a>
             <p className="footer-tagline">
-              Studio de solutions numériques sur mesure — Lomé, Togo.
+              Startup de solutions numériques sur mesure - Lomé,&nbsp;Togo.
             </p>
-            <button type="button" className="footer-cta-link" onClick={() => openContactModal()}>
-              Démarrer un projet <ArrowIcon diagonal />
-            </button>
           </div>
 
           <nav className="footer-nav-col" aria-label="Navigation pied de page">
@@ -1038,37 +1062,62 @@ function App() {
 
           <div className="footer-contact-col">
             <span className="footer-col-title">Contact &amp; Réseaux</span>
-            <div className="footer-contact-list">
+            <div className="footer-socials" style={{ marginTop: 0, paddingTop: 0, borderTop: 0 }}>
               <a
+                className="footer-social-icon"
                 href={buildWhatsAppUrl("Bonjour JI & JI, je souhaite discuter d'un projet numérique.")}
                 target="_blank"
                 rel="noreferrer"
+                aria-label="WhatsApp"
+                title={WHATSAPP_DISPLAY}
               >
-                {WHATSAPP_DISPLAY} <ArrowIcon diagonal />
+                <WhatsAppSvg />
               </a>
-              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-            </div>
-            <div className="footer-socials">
-              <a href="https://linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
-              <a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram</a>
-              <a href="https://x.com" target="_blank" rel="noreferrer">X</a>
-              <a href="#top" className="footer-back-top">Haut ↑</a>
+              <a
+                className="footer-social-icon"
+                href={`mailto:${CONTACT_EMAIL}`}
+                aria-label="Email"
+                title={CONTACT_EMAIL}
+              >
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="3" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+              </a>
+              <a className="footer-social-icon" href="https://linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                </svg>
+              </a>
+              <a className="footer-social-icon" href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5" ry="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+                </svg>
+              </a>
+              <a className="footer-social-icon" href="https://x.com" target="_blank" rel="noreferrer" aria-label="X">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117Z" />
+                </svg>
+              </a>
             </div>
           </div>
         </div>
 
         <div className="footer-legal">
-          <span>© 2026 JI &amp; JI Studio — Tous droits réservés.</span>
-          <span>Lomé, Togo</span>
+          <span>© 2026 JI &amp; JI - Tous droits réservés.</span>
         </div>
       </footer>
 
       <a
-        className="whatsapp-fab"
+        className={`whatsapp-fab${inlineWhatsAppVisible || contactOpen ? " is-hidden" : ""}`}
         href={buildWhatsAppUrl("Bonjour JI & JI, je souhaite discuter d'un projet numérique.")}
         target="_blank"
         rel="noreferrer"
         aria-label="Discuter avec JI & JI sur WhatsApp"
+        aria-hidden={inlineWhatsAppVisible || contactOpen}
+        tabIndex={inlineWhatsAppVisible || contactOpen ? -1 : 0}
       >
         <span className="whatsapp-fab-icon"><WhatsAppSvg /></span>
         <span className="whatsapp-fab-label">WhatsApp</span>
@@ -1094,7 +1143,7 @@ function App() {
             >
               ✕
             </button>
-            <span className="contact-modal-kicker">JI &amp; JI STUDIO · RÉPONSE SOUS 24H</span>
+            <span className="contact-modal-kicker">JI &amp; JI STARTUP · RÉPONSE SOUS 24H</span>
             <h3>Démarrer votre projet</h3>
             <p className="contact-modal-sub">
               Décrivez votre idée et échangez directement avec notre équipe sur WhatsApp ou par e-mail.
@@ -1120,7 +1169,7 @@ function App() {
                   <a
                     className="button button--outline"
                     href={buildMailtoUrl(
-                      `Nouveau projet (${contactType}) — ${contactName.trim() || "JI & JI"}`,
+                      `Nouveau projet (${contactType}) - ${contactName.trim() || "JI & JI"}`,
                       formattedInquiry,
                     )}
                   >
