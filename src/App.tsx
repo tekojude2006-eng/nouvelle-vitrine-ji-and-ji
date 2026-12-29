@@ -578,10 +578,37 @@ function App() {
     .filter(Boolean)
     .join("\n");
 
+  const [contactSubmitting, setContactSubmitting] = useState(false);
+
   const handleContactSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (contactSubmitting) return;
+    setContactSubmitting(true);
+
+    // 1. Open WhatsApp immediately (inside user gesture so popup blockers allow it)
     window.open(buildWhatsAppUrl(formattedInquiry), "_blank", "noopener,noreferrer");
-    setContactSent(true);
+
+    // 2. Simultaneously send the email silently in the background
+    fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        _subject: `Nouveau projet (${contactType}) - ${contactName.trim() || "JI & JI"}`,
+        _template: "table",
+        Nom_ou_Entreprise: contactName.trim(),
+        Contact: contactInfo.trim(),
+        Type_de_projet: contactType,
+        Besoin: contactNeed.trim(),
+      }),
+    }).catch(() => {
+      // Non-blocking: WhatsApp is already opened and fallback links are shown
+    }).finally(() => {
+      setContactSubmitting(false);
+      setContactSent(true);
+    });
   };
 
   const handleEmailFallback = () => {
@@ -1125,108 +1152,147 @@ function App() {
 
       {contactOpen && (
         <div
-          className="project-lightbox"
+          className="brief-page"
           role="dialog"
           aria-modal="true"
           aria-label="Démarrer un projet avec JI & JI"
-          onClick={() => setContactOpen(false)}
         >
-          <div
-            className="project-lightbox-inner contact-modal-card"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="brief-topbar">
+            <a className="brand-link" href="#top" onClick={() => setContactOpen(false)} aria-label="JI & JI">
+              <img src={`${media}jiji-logo-white.png`} alt="JI & JI" />
+            </a>
             <button
               type="button"
-              className="project-lightbox-close"
+              className="brief-close-btn"
               onClick={() => setContactOpen(false)}
-              aria-label="Fermer"
+              aria-label="Fermer et retourner au site"
             >
-              ✕
+              <span>Fermer</span>
+              <i aria-hidden="true">✕</i>
             </button>
-            <span className="contact-modal-kicker">JI &amp; JI STARTUP · RÉPONSE SOUS 24H</span>
-            <h3>Démarrer votre projet</h3>
-            <p className="contact-modal-sub">
-              Décrivez votre idée et échangez directement avec notre équipe sur WhatsApp ou par e-mail.
-            </p>
-            {contactSent ? (
-              <div className="contact-modal-success">
-                <div className="contact-modal-check">
-                  <CheckIcon />
+          </div>
+
+          <div className="brief-shell">
+            <div className="brief-intro">
+              <span className="brief-eyebrow">NOUVEAU PROJET</span>
+              <h2 className="brief-title">
+                Démarrer votre<br /><em>projet</em>
+              </h2>
+              <p className="brief-lead">
+                Décrivez votre idée en quelques lignes. Votre demande est transmise simultanément par e-mail et sur WhatsApp à notre équipe.
+              </p>
+
+              <div className="brief-direct-card">
+                <div className="brief-direct-row">
+                  <span>WhatsApp</span>
+                  <strong>{WHATSAPP_DISPLAY}</strong>
                 </div>
-                <strong>Votre message est prêt !</strong>
-                <span>
-                  Si la fenêtre ne s'est pas ouverte automatiquement, utilisez l'un des liens directs ci-dessous :
-                </span>
-                <div className="contact-modal-actions">
-                  <a
-                    className="button button--light"
-                    href={buildWhatsAppUrl(formattedInquiry)}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Ouvrir WhatsApp <ArrowIcon diagonal />
-                  </a>
-                  <a
-                    className="button button--outline"
-                    href={buildMailtoUrl(
-                      `Nouveau projet (${contactType}) - ${contactName.trim() || "JI & JI"}`,
-                      formattedInquiry,
-                    )}
-                  >
-                    Envoyer par e-mail
-                  </a>
+                <div className="brief-direct-row">
+                  <span>E-mail</span>
+                  <strong>{CONTACT_EMAIL}</strong>
+                </div>
+                <div className="brief-direct-row">
+                  <span>Réponse</span>
+                  <strong>Sous 24h - Lomé, Togo</strong>
                 </div>
               </div>
-            ) : (
-              <form onSubmit={handleContactSubmit} className="contact-modal-form">
-                <div className="contact-type-pills" role="group" aria-label="Type de projet">
-                  {projectTypes.map((type) => (
-                    <button
-                      key={type}
-                      type="button"
-                      className={contactType === type ? "is-active" : ""}
-                      onClick={() => setContactType(type)}
+            </div>
+
+            <div className="brief-card">
+              {contactSent ? (
+                <div className="brief-success">
+                  <div className="brief-success-icon">
+                    <CheckIcon />
+                  </div>
+                  <h3>Votre brief est envoyé</h3>
+                  <p>
+                    Nous avons bien transmis votre demande par e-mail et ouvert WhatsApp avec votre message pré-rempli. Si besoin, vous pouvez utiliser les raccourcis ci-dessous :
+                  </p>
+                  <div className="brief-success-actions">
+                    <a
+                      className="brief-submit-btn"
+                      href={buildWhatsAppUrl(formattedInquiry)}
+                      target="_blank"
+                      rel="noreferrer"
                     >
-                      {type}
+                      <span className="wa-inline-icon"><WhatsAppSvg /></span>
+                      Ouvrir WhatsApp <ArrowIcon diagonal />
+                    </a>
+                    <button
+                      type="button"
+                      className="brief-secondary-btn"
+                      onClick={handleEmailFallback}
+                    >
+                      Renvoyer par e-mail
                     </button>
-                  ))}
+                  </div>
                 </div>
-                <input
-                  type="text"
-                  required
-                  value={contactName}
-                  onChange={(e) => setContactName(e.target.value)}
-                  placeholder="Votre nom ou entreprise"
-                />
-                <input
-                  type="text"
-                  required
-                  value={contactInfo}
-                  onChange={(e) => setContactInfo(e.target.value)}
-                  placeholder="Votre numéro WhatsApp ou adresse e-mail"
-                />
-                <textarea
-                  rows={3}
-                  required
-                  value={contactNeed}
-                  onChange={(e) => setContactNeed(e.target.value)}
-                  placeholder="Décrivez brièvement votre besoin, vos objectifs ou vos délais..."
-                />
-                <div className="contact-submit-row">
-                  <button type="submit" className="button button--light">
-                    <span className="wa-inline-icon"><WhatsAppSvg /></span>
-                    Envoyer sur WhatsApp <ArrowIcon diagonal />
-                  </button>
+              ) : (
+                <form onSubmit={handleContactSubmit} className="brief-form">
+                  <div className="brief-field">
+                    <label>Type de projet</label>
+                    <div className="brief-type-grid" role="group" aria-label="Type de projet">
+                      {projectTypes.map((type) => (
+                        <button
+                          key={type}
+                          type="button"
+                          className={`brief-type-pill${contactType === type ? " is-active" : ""}`}
+                          onClick={() => setContactType(type)}
+                        >
+                          {type}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="brief-row">
+                    <div className="brief-field">
+                      <label htmlFor="brief-name">Nom ou entreprise</label>
+                      <input
+                        id="brief-name"
+                        type="text"
+                        required
+                        value={contactName}
+                        onChange={(e) => setContactName(e.target.value)}
+                        placeholder="Ex. : Studio Kora / Jean Koffi"
+                      />
+                    </div>
+                    <div className="brief-field">
+                      <label htmlFor="brief-contact">WhatsApp ou e-mail</label>
+                      <input
+                        id="brief-contact"
+                        type="text"
+                        required
+                        value={contactInfo}
+                        onChange={(e) => setContactInfo(e.target.value)}
+                        placeholder="+228 ... ou nom@entreprise.com"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="brief-field">
+                    <label htmlFor="brief-need">Votre besoin</label>
+                    <textarea
+                      id="brief-need"
+                      rows={4}
+                      required
+                      value={contactNeed}
+                      onChange={(e) => setContactNeed(e.target.value)}
+                      placeholder="Décrivez brièvement votre projet, vos objectifs et vos délais souhaités..."
+                    />
+                  </div>
+
                   <button
-                    type="button"
-                    className="button button--outline"
-                    onClick={handleEmailFallback}
+                    type="submit"
+                    className="brief-submit-btn"
+                    disabled={contactSubmitting}
                   >
-                    Par e-mail
+                    {contactSubmitting ? "Envoi en cours..." : "Envoyer mon projet"}
+                    <ArrowIcon diagonal />
                   </button>
-                </div>
-              </form>
-            )}
+                </form>
+              )}
+            </div>
           </div>
         </div>
       )}
