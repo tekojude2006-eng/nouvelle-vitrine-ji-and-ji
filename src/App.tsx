@@ -523,7 +523,7 @@ function App() {
     let raf = 0;
     let timeout = 0;
     const start = performance.now();
-    const duration = 1600;
+    const duration = 1050;
     document.body.style.overflow = "hidden";
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / duration);
@@ -569,14 +569,15 @@ function App() {
 
   const formattedInquiry = [
     "Bonjour JI & JI,",
-    "Je souhaite démarrer un projet avec votre startup.",
+    "Je souhaite démarrer un projet et collaborer avec vous.",
     contactName.trim() ? `• Nom / Entreprise : ${contactName.trim()}` : "",
     contactInfo.trim() ? `• Contact : ${contactInfo.trim()}` : "",
     `• Type de projet : ${contactType}`,
     contactNeed.trim() ? `• Besoin : ${contactNeed.trim()}` : "",
+    "Dans l'attente de votre retour,\nCordialement.",
   ]
     .filter(Boolean)
-    .join("\n");
+    .join("\n\n");
 
   const [contactSubmitting, setContactSubmitting] = useState(false);
 
