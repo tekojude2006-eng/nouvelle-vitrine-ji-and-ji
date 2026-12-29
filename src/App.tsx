@@ -580,10 +580,27 @@ function App() {
     .join("\n\n");
 
   const [contactSubmitting, setContactSubmitting] = useState(false);
+  const [contactHoney, setContactHoney] = useState("");
+  const [lastSubmitAt, setLastSubmitAt] = useState(0);
+
+  const sanitizeField = (value: string, maxLen: number) =>
+    value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim().slice(0, maxLen);
 
   const handleContactSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (contactSubmitting) return;
+    // Honeypot anti-bot trap: silently ignore automated submissions
+    if (contactHoney.trim() !== "") return;
+    // Client-side rate limit (10s cooldown between submissions)
+    const now = Date.now();
+    if (now - lastSubmitAt < 10000) return;
+
+    const safeName = sanitizeField(contactName, 100);
+    const safeInfo = sanitizeField(contactInfo, 120);
+    const safeNeed = sanitizeField(contactNeed, 2000);
+    if (!safeName || !safeInfo || !safeNeed) return;
+
+    setLastSubmitAt(now);
     setContactSubmitting(true);
 
     // 1. Open WhatsApp immediately (inside user gesture so popup blockers allow it)
@@ -597,12 +614,13 @@ function App() {
         Accept: "application/json",
       },
       body: JSON.stringify({
-        _subject: `Nouveau projet (${contactType}) - ${contactName.trim() || "JI & JI"}`,
+        _subject: `Nouveau projet (${contactType}) - ${safeName || "JI & JI"}`,
         _template: "table",
-        Nom_ou_Entreprise: contactName.trim(),
-        Contact: contactInfo.trim(),
+        _honey: "",
+        Nom_ou_Entreprise: safeName,
+        Contact: safeInfo,
         Type_de_projet: contactType,
-        Besoin: contactNeed.trim(),
+        Besoin: safeNeed,
       }),
     }).catch(() => {
       // Non-blocking: WhatsApp is already opened and fallback links are shown
@@ -1230,6 +1248,16 @@ function App() {
                 </div>
               ) : (
                 <form onSubmit={handleContactSubmit} className="brief-form">
+                  <input
+                    type="text"
+                    name="_honey"
+                    value={contactHoney}
+                    onChange={(e) => setContactHoney(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0, pointerEvents: "none" }}
+                  />
                   <div className="brief-field">
                     <label>Type de projet</label>
                     <div className="brief-type-grid" role="group" aria-label="Type de projet">
@@ -1253,6 +1281,7 @@ function App() {
                         id="brief-name"
                         type="text"
                         required
+                        maxLength={100}
                         value={contactName}
                         onChange={(e) => setContactName(e.target.value)}
                         placeholder="Ex. : Kora Tech / Jean Koffi"
@@ -1264,6 +1293,7 @@ function App() {
                         id="brief-contact"
                         type="text"
                         required
+                        maxLength={120}
                         value={contactInfo}
                         onChange={(e) => setContactInfo(e.target.value)}
                         placeholder="+228 ... ou nom@entreprise.com"
@@ -1277,6 +1307,7 @@ function App() {
                       id="brief-need"
                       rows={4}
                       required
+                      maxLength={2000}
                       value={contactNeed}
                       onChange={(e) => setContactNeed(e.target.value)}
                       placeholder="Décrivez brièvement votre projet, vos objectifs et vos délais souhaités..."
