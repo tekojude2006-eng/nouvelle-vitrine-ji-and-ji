@@ -1254,7 +1254,7 @@ function App() {
                         required
                         value={contactName}
                         onChange={(e) => setContactName(e.target.value)}
-                        placeholder="Ex. : Studio Kora / Jean Koffi"
+                        placeholder="Ex. : Kora Tech / Jean Koffi"
                       />
                     </div>
                     <div className="brief-field">
